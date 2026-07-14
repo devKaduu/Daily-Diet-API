@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: daily-diet-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: docker
+      POSTGRES_PASSWORD: docker
+      POSTGRES_DB: daily_diet
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
